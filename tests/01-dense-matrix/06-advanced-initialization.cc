@@ -27,3 +27,13 @@ TEST(AdvancedInitialization, CommaInitializerBlockMatrix) {
     EXPECT_PRED2(MatricesApproxXi, output, expected);
 
 }
+
+TEST(AdvancedInitialization, ZeroInitializer) {
+
+    Eigen::Matrix2i input = Eigen::Matrix2i::Zero();
+
+    Eigen::Matrix2i expected {{0,0}, {0,0}};
+
+    EXPECT_PRED2(MatricesApproxXi, input, expected);
+    
+}
