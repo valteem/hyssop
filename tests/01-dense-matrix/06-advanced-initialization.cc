@@ -37,3 +37,24 @@ TEST(AdvancedInitialization, ZeroInitializer) {
     EXPECT_PRED2(MatricesApproxXi, input, expected);
     
 }
+
+TEST(AdvancedInitialization, ConstantInitializer) {
+
+    Eigen::Matrix2i input = Eigen::Matrix2i::Constant(42);
+
+    Eigen::Matrix2i expected {{42, 42}, {42, 42}};
+
+    EXPECT_PRED2(MatricesApproxXi, input, expected);
+
+}
+
+TEST(AdvancedInitialization, RandomInitializer) {
+
+    Eigen::Matrix2i input = Eigen::Matrix2i::Random();
+
+    // Set expected matrix to  a set of arbitrary values, test that random matrix is not that particular matrix 
+    Eigen::Matrix2i expected {{42, 42}, {42, 42}};
+
+    EXPECT_PRED2(MatricesNotEqualXi, input, expected);
+
+}

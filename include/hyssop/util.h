@@ -46,6 +46,12 @@ inline bool MatricesApproxXi(const Eigen::MatrixXi &expected,
     return expected.isApprox(actual);
 }
 
+/** Compare Eigen matrices. Use with EXPECT_PRED2 */
+inline bool MatricesNotEqualXi(const Eigen::MatrixXi &expected,
+                               const Eigen::MatrixXi &actual) {
+    return !expected.isApprox(actual);
+}
+
 /** Compare Eigen vectors. Use with EXPECT_PRED2 */
 inline bool VectorsApproxXi(const Eigen::VectorXi &expected,
                             const Eigen::VectorXi &actual) {
